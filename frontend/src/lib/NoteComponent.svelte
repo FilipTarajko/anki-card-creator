@@ -108,7 +108,7 @@
 				current_preset_for_notes: newCurrentPresetState
 			}
 		});
-		localStorage.setItem('current_preset_for_notes', newCurrentPresetState);
+		localStorage.setItem('current_preset_for_notes', JSON.stringify(newCurrentPresetState));
 		iframe_source_template = newCurrentPresetState?.iframes?.length && newCurrentPresetState.iframes[0][1] || '';
 		if (get(data).noteAddingMode === NoteAddingMode.FROM_PROMPT && $data.current_preset_for_notes) {
 			assignPromptToPromptedField();
