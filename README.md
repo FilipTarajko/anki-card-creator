@@ -32,10 +32,18 @@ MongoDB: MongoDB Atlas
 
 ## Running locally
 
-frontend:
+frontend (needs `PUBLIC_BACKEND_URL` in `frontend/.env`: `https://ankiccbackend.fly.dev`, or `http://localhost:8080` for a local backend):
 
 ```bash
-cd frontend && npm run dev
+cd frontend
+npm ci # the first time, and after dependencies change
+npm run dev
+```
+
+desktop app (Tauri, needs Rust and [Tauri's system dependencies](https://tauri.app/start/prerequisites/)):
+
+```bash
+cd frontend && npm run tauri dev
 ```
 
 backend:
@@ -43,6 +51,15 @@ backend:
 ```bash
 cd backend && cargo run
 ```
+
+## Building the desktop app
+
+```bash
+cd frontend
+npm run tauri build -- --bundles none # only the program, without installers
+```
+
+The program is then in `frontend/src-tauri/target/release/`.
 
 ## Updating backend
 
