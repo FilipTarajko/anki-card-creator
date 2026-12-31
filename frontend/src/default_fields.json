@@ -8,7 +8,7 @@
 		"visible_by_default": true,
 		"frozen_by_default": true,
 		"current_inputs": [],
-		"bound_to": 5,
+		"bound_to": 8,
 		"bindings": [
 			["nl", "Dutch"],
 			["en", "English"]
