@@ -357,7 +357,10 @@
 			}
 		}
 		if (event.altKey && !event.ctrlKey) {
-			event.preventDefault();
+			if (/^[a-z]$/i.test(key)) {
+				event.preventDefault();
+			}
+
 			// cycle mode/preset/iframe
 			if (key == "m" || key == "M") {
 				// @ts-ignore
